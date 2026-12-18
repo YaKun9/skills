@@ -17,6 +17,8 @@ async function main() {
   const lines = createInterface({ input: server.stdout });
   const messages = lines[Symbol.asyncIterator]();
   let nextId = 0;
+  let sessionId = resume;
+  let stopReason;
   let response = '';
   let failure;
   const fail = error => { failure = error; lines.close(); };
@@ -57,18 +59,24 @@ async function main() {
     const init = await request('initialize', { protocolVersion: 1, clientCapabilities: {} });
     if (init.protocolVersion !== 1) throw new Error('ACP 版本不匹配');
     const workspace = { cwd: process.cwd(), mcpServers: [] };
-    const session = resume
-      ? await request('session/resume', { ...workspace, sessionId: resume })
-      : await request('session/new', workspace);
-    const sessionId = resume || session.sessionId;
+    if (resume) {
+      await request('session/resume', { ...workspace, sessionId });
+    } else {
+      sessionId = (await request('session/new', workspace)).sessionId;
+    }
     if (model) await request('session/set_model', { sessionId, modelId: model });
-    const { stopReason } = await request('session/prompt', {
+    const result = await request('session/prompt', {
       sessionId, prompt: [{ type: 'text', text }]
     });
+    stopReason = result.stopReason;
     if (stopReason !== 'end_turn' || !response.trim()) {
       throw new Error(JSON.stringify({ sessionId, stopReason, response }));
     }
     console.log(JSON.stringify({ sessionId, stopReason, response }));
+  } catch (error) {
+    server.kill();
+    if (!sessionId || stopReason !== undefined) throw error;
+    throw new Error(JSON.stringify({ sessionId, response, error: error.message }));
   } finally {
     server.stdin.end();
     lines.close();

@@ -6,10 +6,10 @@
 
 | 技能 | 用途 |
 | --- | --- |
-| [agy](./agy/SKILL.md) | 从 Codex 派发评审、分析和开发任务给 Google Antigravity CLI，自动批准工具请求。 |
+| [agy](./skills/agy/SKILL.md) | 从 Codex 派发评审、分析和开发任务给 Google Antigravity CLI，自动批准工具请求。 |
 
 ## 安装
 
 把下面这句话发给你的 Agent，将 `agy` 换成你需要的技能名即可。
 
-> 请从 https://github.com/YaKun9/skills 全局安装 `agy` 技能，检查依赖并验证能否正常调用。
+> 请从 https://github.com/YaKun9/skills 仓库的 `skills/agy/` 目录全局安装该技能，检查依赖并验证能否正常调用。

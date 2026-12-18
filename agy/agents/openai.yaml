@@ -1,0 +1,7 @@
+interface:
+  display_name: "agy"
+  short_description: "派发任务给本机 Antigravity CLI，由 Codex 核验结果"
+  default_prompt: "请用 $agy 独立评审当前改动，并核实发现。"
+
+policy:
+  allow_implicit_invocation: false

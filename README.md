@@ -6,7 +6,7 @@
 
 | 技能 | 用途 |
 | --- | --- |
-| [agy](./skills/agy/SKILL.md) | 从 Codex 派发评审、分析和开发任务给 Google Antigravity CLI，自动批准工具请求。 |
+| [agy](./skills/agy/SKILL.md) | 通过官方 ACP 将评审、分析和开发任务派给本机 Google Antigravity CLI，自动批准工具请求。仅用于沙箱或一次性环境。 |
 
 ## 安装
 
